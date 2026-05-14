@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Test Center | Animated BG</title>
+  <style>
+    /* Reset margin/padding to full viewport */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      /* Animated gradient background - smooth shifting colors */
+      background: linear-gradient(270deg, #0f172a, #1e1b4b, #2e1065, #4c1d95);
+      background-size: 800% 800%;
+      animation: gradientFlow 12s ease infinite;
+      
+      /* Flexbox to center content perfectly */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      /* Optional: nice font and smooth text rendering */
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      font-weight: 600;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Keyframes for the flowing animated background */
+    @keyframes gradientFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Styling for the main text - crisp, centered, readable */
+    .center-text {
+      font-size: clamp(2rem, 8vw, 4rem);
+      color: white;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 8px rgba(255, 255, 255, 0.5);
+      letter-spacing: -0.02em;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(3px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s ease;
+      animation: softPulse 2.5s infinite alternate;
+    }
+
+    /* subtle pulse effect on text to match animated background */
+    @keyframes softPulse {
+      0% {
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(2px);
+      }
+      100% {
+        text-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+      }
+    }
+
+    /* optional fallback: improve readability on smaller screens */
+    @media (max-width: 500px) {
+      .center-text {
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="center-text">
+    this for testing
+  </div>
+</body>
+</html>
